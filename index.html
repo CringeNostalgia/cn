@@ -27,7 +27,7 @@
 
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 10;
-    display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem var(--gap);
+    display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.4rem var(--gap);
     padding: max(1.2rem, env(safe-area-inset-top)) 1rem 1rem;
     background: #fff;
   }
@@ -37,6 +37,10 @@
   }
   nav a, nav button.link { font-size: var(--nav-fs); }
   a:hover, button.link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* logo: height follows the menu text size; change 1.4 to resize */
+  #nav-home { display: flex; align-items: center; }
+  #logo { display: block; height: calc(var(--nav-fs) * 1.4); width: auto; }
 
   main {
     min-height: 100vh; min-height: 100svh;
@@ -80,7 +84,7 @@
   #text .credit { margin-top: 1.6rem; font-size: 0.9em; letter-spacing: 0.05em; }
 
   @media (max-width: 600px) {
-    main { padding-top: 6rem; }
+    main { padding-top: 7rem; }
     #stage { width: 100%; height: 60svh; }
     #text { margin-top: 2rem; }
   }
@@ -88,6 +92,9 @@
 </head>
 <body>
 <nav>
+  <button class="link" id="nav-home" aria-label="home">
+    <img id="logo" src="tuman.png" alt="tuman atelier">
+  </button>
   <button class="link" id="nav-info">info</button>
   <button class="link" id="nav-exhibitions">exhibitions</button>
   <a href="https://www.instagram.com/tuman_atelier/" target="_blank" rel="noopener">news</a>
@@ -176,6 +183,7 @@
     window.scrollTo(0, 0);
   }
 
+  $("nav-home").onclick = () => view("home");
   $("nav-info").onclick = () => view(info.hidden ? "info" : "home");
   $("nav-exhibitions").onclick = () => view(list.hidden ? "list" : "home");
   $("open-001").onclick = () => start(exhibition001);
