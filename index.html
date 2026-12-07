@@ -124,6 +124,7 @@
     </div>
     <div id="counter"></div>
 
+    <!-- shown only for exhibition 001 (Victoria Normal) -->
     <div id="text" lang="pl">
       <p>„I stay winning” – to motto Victorii Normal, wyrażane niejawnie w tym, jak się porusza, jak chodzi i jak mówi. To, co mnie w niej drażni, to fakt, że w żaden sposób nie próbuje się wyróżniać, a jej normalność wydaje się na swój sposób wręcz brutalna. Jakby była jakimś wzorcem, opanowana standardowym sposobem na wszystko. Jakimś szablonem sukcesu. Mogłoby się wydawać, że każdy chce być inny, wyjątkowy. Cóż, jeśli zatrzymasz się przy samej koncepcji wygrywania, zdasz sobie sprawę, że nie ma w niej wcale tak dużej różnorodności. To w gruncie rzeczy bardzo standardowa sprawa. Gogogogogo.</p>
       <p class="credit">— tekst Zuzia Kiksa</p>
@@ -168,9 +169,14 @@
   const pad = n => String(n).padStart(2, "0");
   const INTERVAL = 4000;
 
+  // ---- exhibition 002 images: ..._internet01.jpg to ..._internet21.jpg (root folder) ----
+  const exhibition002 = Array.from({ length: 21 }, (_, i) =>
+    "dokumentacja20261204_Tuman_FeelLikeAMovie_internet" + pad(i + 1) + ".jpg"
+  );
+
   const $ = id => document.getElementById(id);
   const home = $("home"), list = $("list"), show = $("slideshow"), info = $("info");
-  const base = $("base"), overlay = $("top"), counter = $("counter");
+  const base = $("base"), overlay = $("top"), counter = $("counter"), text = $("text");
 
   let slides = [], index = 0, timer = null, busy = false;
 
@@ -186,7 +192,8 @@
   $("nav-home").onclick = () => view("home");
   $("nav-info").onclick = () => view(info.hidden ? "info" : "home");
   $("nav-exhibitions").onclick = () => view(list.hidden ? "list" : "home");
-  $("open-001").onclick = () => start(exhibition001);
+  $("open-001").onclick = () => start(exhibition001, true);
+  $("open-002").onclick = () => start(exhibition002, false);
 
   function shuffle(a) {
     a = a.slice();
@@ -197,7 +204,12 @@
     return a;
   }
 
-  function start(files) {
+  // withText: show the text column under the slideshow (only exhibition 001 has one for now)
+  function start(files, withText) {
+    stop();
+    busy = false;
+    overlay.classList.remove("blinds");
+    text.hidden = !withText;
     slides = shuffle(files); index = 0;
     base.src = slides[0];
     update();
