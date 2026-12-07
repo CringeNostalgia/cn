@@ -73,20 +73,25 @@
   #counter { margin-top: 0.8rem; font-size: 1.2rem; letter-spacing: 0.1em; text-align: center; }
 
   /* text column under the slideshow */
-  #text {
+  .text {
     width: 100%; max-width: 34rem;
     margin: 3rem auto 2rem;
     font-size: clamp(1.2rem, 4.4vw, 1.4rem);
     line-height: 1.5;
     hyphens: auto; -webkit-hyphens: auto;
   }
-  #text p { margin: 0; }
-  #text .credit { margin-top: 1.6rem; font-size: 0.9em; letter-spacing: 0.05em; }
+  .text p { margin: 0 0 1.2rem; }
+  .text .title { letter-spacing: 0.08em; margin-bottom: 0.2rem; }
+  .text .artists { margin-bottom: 1.8rem; }
+  .text blockquote { margin: 0 0 1.8rem; padding: 0; }
+  .text blockquote p { margin: 0; }
+  .text blockquote .source { margin-top: 0.5rem; font-size: 0.9em; }
+  .text .credit { margin-top: 1.6rem; margin-bottom: 0; font-size: 0.9em; letter-spacing: 0.05em; }
 
   @media (max-width: 600px) {
     main { padding-top: 7rem; }
     #stage { width: 100%; height: 60svh; }
-    #text { margin-top: 2rem; }
+    .text { margin-top: 2rem; }
   }
 </style>
 </head>
@@ -124,8 +129,24 @@
     </div>
     <div id="counter"></div>
 
-    <!-- shown only for exhibition 001 (Victoria Normal) -->
-    <div id="text" lang="pl">
+    <!-- exhibition 002 (Feel like a movie) -->
+    <div class="text" id="text-002" lang="pl" hidden>
+      <p class="title">FEEL LIKE A MOVIE</p>
+      <p class="artists">Joanna Holding, Marta Sundmann</p>
+      <blockquote lang="en">
+        <p>“I’ve been in this town so long that back in the city<br>I’ve been taken for lost and gone<br>and unknown for a long long time”</p>
+        <p class="source">— Heroes and Villains, The Beach Boys</p>
+      </blockquote>
+      <p>Budują nas momenty. Niewiele może się równać z chwilą, kiedy czujemy dziki wiatr we włosach, a w szeroko otwartych oczach mieści się cała preria. Dobrze jest gonić, zdobywać, mówić o tym głośno i zbierać za to uznanie. To wszystko jest bardzo dobre, jednak nic nie jest tak dobre jak film.</p>
+      <p>Tytuł wystawy odwołuje się do nieuchwytnego uczucia filmowości. Skąd bierze się wrażenie, że coś jest „jak z filmu”? Czy decyduje o tym rozmiar ujęcia i akt kadrowania, jak zdaje się sugerować instalacja Marty Sundmann, która umieszcza wycinki fotograficznych kadrów w kontekście zwykłego mieszkania, gdzie „świtają tapety”? Czy, jak sugeruje zbiór fotografii odnalezionych przez Joannę Holding w rodzinnym archiwum, to następstwo zdarzeń, melanż akcji i tego, co „niezapomniane”, a jednak rozmywa się w pamięci?</p>
+      <p>Wystawa bada, w jakim stopniu pojęcie filmowości i powiązanych z nią tropów porządkuje dziś doświadczenie świata i pamięć. Ciekawsze od bezpośredniego seansu filmu kowbojskiego zdaje się oglądanie go przez niedoskonały pryzmat przeżyć, myśli i marzeń innych, bliskich ludzi. Wątki urywają się, liczba bohaterów ulega zmianie, sceny kończą się w pół drogi – a jednak film pozostaje z nami i niezmiennie trzyma w napięciu.</p>
+      <p>Kochamy historie, które docierają do nas na wytartych płytach. Wystarczy wyblakły negatyw, czy kadr 16:9, żeby samo oko dopisało resztę. Raz po raz zatrzymujemy się przed obcym widokiem i mówimy: „jak w filmie”, by potem niedokładnie powtórzyć to bliskim i pamiętać po swojemu. Tymczasem pożółkłe, półzapamiętane tapety odchodzą od ścian, gotowe odsłonić pustkę. Ale jeszcze nie dziś, nie teraz – na kruchej powierzchni wciąż układają się zdjęcia i sceny, okienka do tego, co wewnętrzne: tego, czym naprawdę żyjemy. Owszem, kto przyjrzy się uważniej, dostrzeże rozkład mieszkania. Nie bez powodu „gapienie się w ścianę” jest synonimem stuporu i rozpaczy. Bo kto z własnej woli zrezygnowałby ze splendoru opowieści wypełniającej pokój? Porzucić film to porzucić życie.</p>
+      <p class="credit">— tekst Jan Bąk</p>
+    </div>
+
+    <!-- exhibition 001 (Victoria Normal) -->
+    <div class="text" id="text-001" lang="pl" hidden>
+      <p class="artists">Osoby artystyczne:<br>Zuzanna Belska<br>Mikołaj Kiziniewicz<br>Maria Lisicka<br>Maks Rz</p>
       <p>„I stay winning” – to motto Victorii Normal, wyrażane niejawnie w tym, jak się porusza, jak chodzi i jak mówi. To, co mnie w niej drażni, to fakt, że w żaden sposób nie próbuje się wyróżniać, a jej normalność wydaje się na swój sposób wręcz brutalna. Jakby była jakimś wzorcem, opanowana standardowym sposobem na wszystko. Jakimś szablonem sukcesu. Mogłoby się wydawać, że każdy chce być inny, wyjątkowy. Cóż, jeśli zatrzymasz się przy samej koncepcji wygrywania, zdasz sobie sprawę, że nie ma w niej wcale tak dużej różnorodności. To w gruncie rzeczy bardzo standardowa sprawa. Gogogogogo.</p>
       <p class="credit">— tekst Zuzia Kiksa</p>
     </div>
@@ -176,7 +197,8 @@
 
   const $ = id => document.getElementById(id);
   const home = $("home"), list = $("list"), show = $("slideshow"), info = $("info");
-  const base = $("base"), overlay = $("top"), counter = $("counter"), text = $("text");
+  const base = $("base"), overlay = $("top"), counter = $("counter");
+  const texts = { "001": $("text-001"), "002": $("text-002") };
 
   let slides = [], index = 0, timer = null, busy = false;
 
@@ -192,8 +214,8 @@
   $("nav-home").onclick = () => view("home");
   $("nav-info").onclick = () => view(info.hidden ? "info" : "home");
   $("nav-exhibitions").onclick = () => view(list.hidden ? "list" : "home");
-  $("open-001").onclick = () => start(exhibition001, true);
-  $("open-002").onclick = () => start(exhibition002, false);
+  $("open-001").onclick = () => start(exhibition001, "001");
+  $("open-002").onclick = () => start(exhibition002, "002");
 
   function shuffle(a) {
     a = a.slice();
@@ -204,12 +226,12 @@
     return a;
   }
 
-  // withText: show the text column under the slideshow (only exhibition 001 has one for now)
-  function start(files, withText) {
+  // textId: which text column to show under the slideshow ("001" or "002")
+  function start(files, textId) {
     stop();
     busy = false;
     overlay.classList.remove("blinds");
-    text.hidden = !withText;
+    for (const id in texts) texts[id].hidden = id !== textId;
     slides = shuffle(files); index = 0;
     base.src = slides[0];
     update();
